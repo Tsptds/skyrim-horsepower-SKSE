@@ -153,7 +153,7 @@ namespace Hooks {
                             }
 
                             if (msg != "")
-                                RE::SendHUDMessage::ShowHUDMessage((fmt::format("{} {}", actor->GetName(), msg)).c_str(), nullptr, false);
+                                RE::SendHUDMessage::ShowHUDMessage((std::format("{} {}", actor->GetName(), msg)).c_str(), nullptr, false);
                         }
                     }
                 }
@@ -189,7 +189,7 @@ namespace Hooks {
                             }
 
                             if (msg != "")
-                                RE::SendHUDMessage::ShowHUDMessage((fmt::format("{} {}", actor->GetName(), msg)).c_str(), nullptr, false);
+                                RE::SendHUDMessage::ShowHUDMessage((std::format("{} {}", actor->GetName(), msg)).c_str(), nullptr, false);
                         }
                     }
                 }

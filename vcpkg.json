@@ -1,28 +1,35 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
-  "name": "horsepower-ragdoll-plugin",
-  "version-string": "1.0.0",
-  "description": "Allow horses to ragdoll",
-  "homepage": "https://github.com/Tsptds/skyrim-horsepower-ragdoll",
+  "name": "horsepower-plugin",
+  "version-string": "1.3.3",
+  "description": "SKSE Plugin",
+  "homepage": "https://github.com/Tsptds/skyrim-horsepower-SKSE",
   "features": {
     "plugin": {
       "description": "SKSE plugin",
       "dependencies": [
-		{
-          "name": "vcpkg-cmake-config",
-          "host": true
+        {
+          "name": "commonlib-shared",
+          "features": [
+            "ini"
+          ]
         },
         "directxmath",
         "directxtk",
         "rapidcsv",
-        "spdlog",
-        "boost-algorithm",
-		"simpleini"
+        {
+          "name": "spdlog",
+          "default-features": false,
+          "features": [
+            "wchar"
+          ]
+        },
+        "xbyak",
+        "boost-algorithm"
       ]
     }
   },
   "default-features": [
     "plugin"
-  ],
-  "builtin-baseline": "a4275b7eee79fb24ec2e135481ef5fce8b41c339"
+  ]
 }

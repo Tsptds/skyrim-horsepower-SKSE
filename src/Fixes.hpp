@@ -1,5 +1,4 @@
 #pragma once
-#include "REX/REX/INI.h"
 #include "ModSettings.h"
 
 namespace Fixes {

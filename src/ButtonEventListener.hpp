@@ -176,7 +176,7 @@ namespace Listeners {
 
                                 if (hunger > 4) {
                                     const auto msg = this_plugin::CachedStrings::GetSingleton()->upStage5.CachedValue;
-                                    RE::SendHUDMessage::ShowHUDMessage(fmt::format("{} {}", horse->GetName(), msg).c_str());
+                                    RE::SendHUDMessage::ShowHUDMessage(std::format("{} {}", horse->GetName(), msg).c_str());
                                     return horse->NotifyAnimationGraph("IdlePet");
                                 }
                             }

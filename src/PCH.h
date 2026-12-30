@@ -144,6 +144,7 @@
 #include <RE/Skyrim.h>
 #include <SKSE/SKSE.h>
 #include <REL/Relocation.h>
+#include <REX/REX.h>
 
 //winapi
 #include <ShlObj_core.h>

@@ -1,8 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-add_compile_definitions(REX_OPTION_INI)
 project(
         HorsePower
-        VERSION 1.3.2
+        VERSION 1.3.3
         LANGUAGES CXX)
 set(PROJECT_LICENSE "AGPL-3.0")
 set(PROJECT_FRIENDLY_NAME ${PROJECT_NAME})
@@ -10,6 +9,12 @@ set(PROJECT_LONG_NAME "Horsepower SKSE Plugin")
 set(PROJECT_AUTHOR "Tsptds")
 set(PROJECT_DESCRIPTION ${PROJECT_LONG_NAME})
 set(PROJECT_COPYRIGHT "Copyright")
+
+# CommonLibSSE-NG feature switches (REX comes from commonlib-shared).
+# Each one needs the matching commonlib-shared feature in vcpkg.json.
+set(COMMONLIB_INI ON CACHE BOOL "Enable REX::INI settings support")
+set(COMMONLIB_JSON OFF CACHE BOOL "Enable REX::JSON settings support")
+set(COMMONLIB_TOML OFF CACHE BOOL "Enable REX::TOML settings support")
 
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(GNUInstallDirs)

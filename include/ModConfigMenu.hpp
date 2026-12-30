@@ -33,7 +33,7 @@ namespace ModConfigMenu {
             if (ImGuiMCP::Checkbox(label, &value)) {
                 setting.SetValue(value);
                 if (onUpdate) onUpdate(value);
-                ms::g_settingStore.GetSingleton()->Save();
+                REX::FIniSettingStore::GetSingleton()->Save();
             }
             if (desc) ShowTooltip(desc);
             ImGuiMCP::EndGroup();
@@ -45,7 +45,7 @@ namespace ModConfigMenu {
             ImGuiMCP::BeginGroup();
             if (ImGuiMCP::Button(label, ImGuiMCP::ImVec2(width, 0.0f))) {
                 if (onClick) onClick();
-                if (saveAfter) ms::g_settingStore.GetSingleton()->Save();
+                if (saveAfter) REX::FIniSettingStore::GetSingleton()->Save();
             }
             if (desc) ShowTooltip(desc);
             ImGuiMCP::EndGroup();
@@ -63,7 +63,7 @@ namespace ModConfigMenu {
             }
             // Save once when the drag ends instead of every frame
             if (ImGuiMCP::IsItemDeactivatedAfterEdit()) {
-                ms::g_settingStore.GetSingleton()->Save();
+                REX::FIniSettingStore::GetSingleton()->Save();
             }
             if (desc) ShowTooltip(desc);
             ImGuiMCP::EndGroup();
@@ -135,7 +135,7 @@ namespace ModConfigMenu {
             ImGuiMCP::BeginGroup();
             if (ImGuiMCPComponents::ToggleButton(label, &value)) {
                 if (onUpdate) onUpdate();
-                ModSettings::g_settingStore.GetSingleton()->Save();
+                REX::FIniSettingStore::GetSingleton()->Save();
             }
             ImGuiMCP::Text(desc);
             ImGuiMCP::EndGroup();

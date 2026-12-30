@@ -68,7 +68,7 @@ extern "C" DLLEXPORT bool SKSEPlugin_Load(const LoadInterface *skse) {
     initializeLogging();
 
     INFO("'{} {} By {}' / Skyrim '{}'", Plugin::Name, Plugin::VersionString, Plugin::Author, REL::Module::get().version().string());
-    Init(skse, false);
+    SKSE::Init(skse, {.log = false, .trampoline = true, .trampolineSize = 14 * 1});
 
     SKSE::GetMessagingInterface()->RegisterListener([](SKSE::MessagingInterface::Message *msg) {
         switch (msg->type) {
@@ -79,7 +79,6 @@ extern "C" DLLEXPORT bool SKSEPlugin_Load(const LoadInterface *skse) {
                 }
                 Hooks::NotifyGraphHandler::InstallGraphNotifyHook();
 
-                SKSE::AllocTrampoline(14 * 1);
                 Hooks::ProcessHitEvent::Install();
                 // Hooks::Hit_CdPointCollector::Install();
 
